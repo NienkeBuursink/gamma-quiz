@@ -1,0 +1,118 @@
+:root {
+    --blauw: #00468c;
+    --oranje: #ff8a00;
+    --wit: #fff;
+    --inkt: #10233f
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--blauw);
+    color: var(--wit);
+    font: 500 1.15rem Barlow, sans-serif
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 1rem
+}
+
+h1,
+h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    line-height: 1.05;
+    margin: .5em 0
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 4.5rem)
+}
+
+input,
+select,
+button {
+    font: inherit;
+    padding: .8rem;
+    border: 0;
+    border-radius: 4px;
+    margin: .25rem 0
+}
+
+input:not([type=file]),
+select {
+    width: 100%
+}
+
+button {
+    background: var(--oranje);
+    color: var(--inkt);
+    cursor: pointer
+}
+
+button:disabled {
+    opacity: .5
+}
+
+.opties button {
+    display: block;
+    width: 100%;
+    text-align: left
+}
+
+.maat {
+    height: 28px;
+    margin: 1rem 0;
+    background: #ffd400 repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 20px) bottom/100% 12px no-repeat;
+    transform-origin: left
+}
+
+.blikken {
+    display: flex;
+    gap: 1rem;
+    align-items: end;
+    margin-top: 2rem
+}
+
+.blik {
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+.emmer {
+    height: 240px;
+    border: 4px solid #cfd6df;
+    border-top-width: 14px;
+    border-radius: 6px 6px 16px 16px;
+    display: flex;
+    align-items: end;
+    overflow: hidden;
+    background: #0003
+}
+
+.verf {
+    width: 100%;
+    transition: height 1.5s
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+td {
+    padding: .4rem;
+    border-bottom: 1px solid #fff3
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .verf {
+        transition: none
+    }
+}
