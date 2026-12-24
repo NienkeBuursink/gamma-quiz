@@ -303,6 +303,13 @@ function host() {
   el('host-progress').textContent = live ? `Vraag ${index + 1} van ${state.vragen.length}` : `${state.vragen.length} vragen klaar`;
   el('host-value').textContent = vraag ? `Deze vraag is ${vraag.punten} ${vraag.punten === 1 ? 'punt' : 'punten'}` : '';
   el('correct-answer').textContent = vraag ? `Goede antwoord: ${vraag.antwoord.join(' / ')}` : '';
+  const scoringHelp = el('host-scoring-help');
+  scoringHelp.hidden = !vraag?.open;
+  scoringHelp.textContent = vraag?.open
+    ? live.open
+      ? 'Sluit eerst de vraag; daarna kun je per team punten toekennen.'
+      : `Ken per team 0 t/m ${vraag.punten} punten toe in de tabel.`
+    : '';
   const rows = state.antwoorden[live?.qid] || {};
   el('host-answers').innerHTML = Object.entries(rows).map(([team, antwoord]) => {
     const score = state.punten[live.qid]?.[team];

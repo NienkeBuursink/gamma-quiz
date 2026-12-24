@@ -662,6 +662,11 @@ table {
     text-align: left
 }
 
+.host-scoring-help {
+    margin: .5rem 0;
+    color: var(--zacht)
+}
+
 th,
 td {
     padding: .7rem .5rem;
