@@ -1,0 +1,53 @@
+[
+    {
+        "ronde": "Gamma",
+        "vraag": "In welk jaar opende de eerste GAMMA?",
+        "punten": 1,
+        "opties": [
+            "1967",
+            "1971",
+            "1979",
+            "1985"
+        ],
+        "antwoord": [
+            "1971"
+        ]
+    },
+    {
+        "ronde": "Gamma",
+        "vraag": "Hoeveel pakken stroopwafels heeft Noah in totaal gekocht?",
+        "punten": 3,
+        "schat": true,
+        "antwoord": [
+            "99"
+        ]
+    },
+    {
+        "ronde": "Muziek",
+        "vraag": "Van welke Britse band is Chris Martin de zanger?",
+        "punten": 2,
+        "open": true,
+        "antwoord": [
+            "Coldplay"
+        ]
+    },
+    {
+        "ronde": "Nederland",
+        "vraag": "Welke koning regeerde van 1815 tot 1840?",
+        "punten": 1,
+        "antwoord": [
+            "Willem I",
+            "Willem 1",
+            "Willem de eerste"
+        ]
+    },
+    {
+        "ronde": "Sport",
+        "vraag": "Hoeveel punten is de bullseye waard bij darts?",
+        "punten": 1,
+        "open": true,
+        "antwoord": [
+            "50 punten"
+        ]
+    }
+]

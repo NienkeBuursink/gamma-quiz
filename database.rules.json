@@ -11,10 +11,11 @@
     "teams": {
       ".read": "auth != null",
       "$t": {
-        ".write": "auth != null && $t.matches(/^t[1-6]$/) && (!data.exists() || data.child('uid').val() === auth.uid) && newData.child('uid').val() === auth.uid"
+        ".write": "auth != null && $t.matches(/^(🥂|🔔|🍾|🕯️|🦌|🐧|⛄|❄️|🎁|⭐|🎅|🎄)$/) && (!data.exists() || data.child('uid').val() === auth.uid) && newData.child('uid').val() === auth.uid && (root.child('teams/🥂/uid').val() !== auth.uid || $t === '🥂') && (root.child('teams/🔔/uid').val() !== auth.uid || $t === '🔔') && (root.child('teams/🍾/uid').val() !== auth.uid || $t === '🍾') && (root.child('teams/🕯️/uid').val() !== auth.uid || $t === '🕯️') && (root.child('teams/🦌/uid').val() !== auth.uid || $t === '🦌') && (root.child('teams/🐧/uid').val() !== auth.uid || $t === '🐧') && (root.child('teams/⛄/uid').val() !== auth.uid || $t === '⛄') && (root.child('teams/❄️/uid').val() !== auth.uid || $t === '❄️') && (root.child('teams/🎁/uid').val() !== auth.uid || $t === '🎁') && (root.child('teams/⭐/uid').val() !== auth.uid || $t === '⭐') && (root.child('teams/🎅/uid').val() !== auth.uid || $t === '🎅') && (root.child('teams/🎄/uid').val() !== auth.uid || $t === '🎄')"
       }
     },
     "antwoorden": {
+      ".read": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous'",
       "$q": {
         "$t": {
           ".write": "root.child('teams/'+$t+'/uid').val() === auth.uid && root.child('live/qid').val() === $q && root.child('live/open').val() === true && now <= root.child('live/einde').val() + 1500",

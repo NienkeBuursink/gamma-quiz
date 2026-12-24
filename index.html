@@ -1,8 +1,146 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Gamma Pubquiz</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><main id="app">Laden…</main>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gamma Pubquiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="kerst-slinger" aria-hidden="true">
+    <span class="kerst-ster">✦</span><span class="kerst-boom">🎄</span><span class="kerst-lamp"></span>
+    <span class="kerst-ster">★</span><span class="kerst-boom">🎄</span><span class="kerst-lamp"></span>
+    <span class="kerst-ster">✦</span><span class="kerst-boom">🎄</span><span class="kerst-lamp"></span>
+    <span class="kerst-ster">★</span><span class="kerst-boom">🎄</span><span class="kerst-ster">✦</span>
+  </div>
+  <main id="app">Laden…</main>
+
+  <template id="login">
+    <section>
+      <h1>Quizmaster</h1>
+      <form id="login-form">
+        <input id="email" type="email" placeholder="E-mail" autocomplete="username" required>
+        <input id="password" type="password" placeholder="Wachtwoord" autocomplete="current-password" required>
+        <button type="submit">Inloggen</button>
+      </form>
+    </section>
+  </template>
+
+  <template id="team-choice">
+    <section>
+      <h1>Welk team zijn jullie?</h1>
+      <form id="team-form">
+        <input id="team-name" maxlength="30" placeholder="Teamnaam" required>
+        <fieldset class="avatar-picker">
+          <legend>Kies jullie avatar</legend>
+          <p id="avatar-status" class="avatar-hint" role="status">Elke avatar hoort bij één team.</p>
+          <div class="avatar-grid">
+            <label class="avatar-option"><input type="radio" name="avatar" value="🥂" aria-label="Champagneglazen" checked><span class="avatar-icon" aria-hidden="true">🥂</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="🔔" aria-label="Bel"><span class="avatar-icon" aria-hidden="true">🔔</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="🍾" aria-label="Champagnefles"><span class="avatar-icon" aria-hidden="true">🍾</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="🕯️" aria-label="Kaars"><span class="avatar-icon" aria-hidden="true">🕯️</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="🦌" aria-label="Rendier"><span class="avatar-icon" aria-hidden="true">🦌</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="🐧" aria-label="Pinguïn"><span class="avatar-icon" aria-hidden="true">🐧</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="⛄" aria-label="Sneeuwpop"><span class="avatar-icon" aria-hidden="true">⛄</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="❄️" aria-label="Sneeuwvlok"><span class="avatar-icon" aria-hidden="true">❄️</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="🎁" aria-label="Cadeau"><span class="avatar-icon" aria-hidden="true">🎁</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="⭐" aria-label="Ster"><span class="avatar-icon" aria-hidden="true">⭐</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="🎅" aria-label="Kerstman"><span class="avatar-icon" aria-hidden="true">🎅</span></label>
+            <label class="avatar-option"><input type="radio" name="avatar" value="🎄" aria-label="Kerstboom"><span class="avatar-icon" aria-hidden="true">🎄</span></label>
+          </div>
+        </fieldset>
+        <button id="team-submit" type="submit">Meedoen</button>
+      </form>
+    </section>
+  </template>
+
+  <template id="team-wait">
+    <section class="center">
+      <p class="round-label">Wacht op de quiz</p>
+      <span id="team-wait-avatar" class="team-avatar" aria-hidden="true"></span>
+      <h1 id="team-wait-name"></h1>
+      <p>Jullie staan op het grote scherm. Kijk daar voor de quiz.</p>
+    </section>
+  </template>
+
+  <template id="team-confirmation">
+    <section class="center">
+      <p class="round-label">Team aangemeld</p>
+      <span id="team-confirm-avatar" class="team-avatar" aria-hidden="true"></span>
+      <h1 id="team-confirm-name"></h1>
+      <p>Dit is jullie team. Jullie avatar en naam staan op het grote scherm.</p>
+      <button id="team-confirm-continue">Verder</button>
+    </section>
+  </template>
+
+  <template id="team-question">
+    <section>
+      <p id="team-value" class="value-badge"></p>
+      <h2 id="team-question-text"></h2>
+      <div class="rolmaat"><div class="maat"></div></div>
+      <div id="team-options" class="opties"></div>
+      <form id="answer-form" hidden>
+        <input id="answer" maxlength="200" placeholder="Jullie antwoord" required>
+        <button type="submit">Verstuur</button>
+      </form>
+      <p id="answer-status" role="status"></p>
+    </section>
+  </template>
+
+  <template id="screen-home">
+    <section class="center screen-home">
+      <h1>Scan en doe mee</h1>
+      <h2 id="join-url"></h2>
+      <div id="qr"></div>
+      <div id="home-teams"></div>
+    </section>
+  </template>
+
+  <template id="screen-question">
+    <section class="center screen-question">
+      <p id="screen-round" class="round-label"></p>
+      <p id="screen-value" class="value-badge"></p>
+      <h1 id="screen-question-text"></h1>
+      <div id="screen-options"></div>
+      <div class="rolmaat"><div class="maat"></div></div>
+      <p id="answer-count"></p>
+      <div id="screen-teams"></div>
+      <h1 id="screen-answer"></h1>
+    </section>
+  </template>
+
+  <template id="screen-scores">
+    <section class="center screen-scores">
+      <h1>De stand</h1>
+      <div id="standings"></div>
+    </section>
+  </template>
+
+  <template id="host">
+    <section>
+      <h1>Quizmaster</h1>
+      <p id="host-progress"></p>
+      <div class="host-actions">
+        <button id="advance">Start quiz</button>
+        <button id="close-question" disabled>Sluit en kijk na</button>
+        <button id="show-answer" disabled>Toon antwoord</button>
+        <button id="toggle-stand">Stand aan/uit</button>
+      </div>
+      <p id="host-value" class="value-badge"></p>
+      <h2 id="correct-answer"></h2>
+      <table>
+        <thead><tr><th>Team</th><th>Antwoord</th><th>Punten</th></tr></thead>
+        <tbody id="host-answers"></tbody>
+      </table>
+      <button id="reset-quiz" class="danger">Wis de hele quiz</button>
+    </section>
+  </template>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
