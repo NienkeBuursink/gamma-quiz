@@ -20,3 +20,4 @@ Het Firebase-project is **gamma-quiz-8ea2a**:
 ## Vragen aanpassen en publiceren
 
 De vaste quizvragen staan in [`vragen.json`](./vragen.json). Wijzigingen worden live opgeslagen na een commit.
+Buzzer-muziek kan een mp3- of mp4-bestand zijn. Zet het bestand bijvoorbeeld in `media/` en vul bij de vraag `"link": "media/nummer.mp3"` in; een pad naar `media/nummer.mp4` werkt ook.

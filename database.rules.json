@@ -3,7 +3,11 @@
     ".read": "auth.uid === 'HOST_UID'",
     ".write": "auth.uid === 'HOST_UID'",
     "live": {
-      ".read": "auth != null"
+      ".read": "auth != null",
+      "buzzer": {
+        ".write": "auth != null && newData.isString() && !data.exists() && root.child('live/open').val() === true && root.child('live/buzzerVraag').val() === true && root.child('live/buzzered').child(newData.val()).val() !== true && root.child('teams').child(newData.val()).child('uid').val() === auth.uid",
+        ".validate": "newData.isString()"
+      }
     },
     "punten": {
       ".read": "auth != null"
@@ -18,7 +22,8 @@
       ".read": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous'",
       "$q": {
         "$t": {
-          ".write": "root.child('teams/'+$t+'/uid').val() === auth.uid && root.child('live/qid').val() === $q && root.child('live/open').val() === true && now <= root.child('live/einde').val() + 1500",
+          ".read": "auth != null && root.child('teams/'+$t+'/uid').val() === auth.uid",
+          ".write": "root.child('teams/'+$t+'/uid').val() === auth.uid && root.child('live/qid').val() === $q && root.child('live/open').val() === true && now <= root.child('live/einde').val() + 1500 && (root.child('live/buzzerVraag').val() !== true || root.child('live/buzzer').val() === $t)",
           ".validate": "newData.isString() && newData.val().length <= 200"
         }
       }

@@ -14,8 +14,10 @@ if (rol === 'scherm') {
 }
 const state = { live: null, teams: {}, punten: {}, antwoorden: {}, vragen: [] };
 const geladen = new Set();
-let offset = 0, mijn = localStorage.getItem('team'), gestart = false, getekend = '', teamsGeladen = false, teamBevestigen = false;
+let offset = 0, mijn = localStorage.getItem('team'), gestart = false, getekend = '', teamsGeladen = false;
 let avatarMigratieGestart = false, avatarMigratieActief = false, avatarMigratieMislukt = false;
+let musicPlayer = null, musicQid = null;
+let ownListRef = null, ownListHandler = null, ownListQid = null, ownListNames = [];
 
 const fout = e => alert('Dat lukte niet: ' + e.message);
 const nu = () => Date.now() + offset;
@@ -44,7 +46,11 @@ laadVragen().then(() => auth.onAuthStateChanged(user => {
   gestart = true;
   db.ref('.info/serverTimeOffset').on('value', s => offset = s.val() || 0);
   const volg = (pad, key) => db.ref(pad).on('value', s => {
-    state[key] = s.val() || (key === 'live' ? null : {});
+    const volgende = s.val() || (key === 'live' ? null : {});
+    if (key === 'live' && musicPlayer && (
+      volgende?.qid !== musicQid || (volgende?.buzzer && state.live?.qid === volgende.qid && !state.live?.buzzer)
+    )) stopMusic();
+    state[key] = volgende;
     geladen.add(key);
     if (key === 'teams') teamsGeladen = true;
     teken();
@@ -115,23 +121,13 @@ function teken() {
     localStorage.removeItem('team');
   }
   if (!mijn || !state.teams[mijn] || state.teams[mijn].uid !== user.uid) return kiesTeam();
+  if (!live?.lijst && ownListRef) stopListSubscription();
 
-  if (teamBevestigen) {
-    view('team-confirmation');
-    el('team-confirm-avatar').textContent = state.teams[mijn].avatar || '⭐';
-    el('team-confirm-name').textContent = state.teams[mijn].naam;
-    el('team-confirm-continue').addEventListener('click', () => {
-      teamBevestigen = false;
-      getekend = '';
-      teken();
-    });
-    return;
-  }
-
-  const sleutel = JSON.stringify([live?.qid, live?.open, live?.einde]);
+  const sleutel = JSON.stringify([live?.qid, live?.open, live?.einde, live?.buzzer]);
   if (sleutel === getekend) return;
   getekend = sleutel;
   if (!live || !live.open) {
+    if (ownListRef) stopListSubscription();
     view('team-wait');
     el('team-wait-avatar').textContent = state.teams[mijn].avatar || '⭐';
     el('team-wait-name').textContent = state.teams[mijn].naam;
@@ -140,13 +136,155 @@ function teken() {
   view('team-question');
   el('team-value').textContent = `Deze vraag is ${waardeVan(live)} ${waardeVan(live) === 1 ? 'punt' : 'punten'}`;
   el('team-question-text').textContent = live.vraag;
+  el('team-timer').hidden = Boolean(live.buzzerVraag);
   const options = el('team-options');
   const form = el('answer-form');
-  if (live.opties) {
+  const buzzer = el('team-buzzer');
+  const answerInput = el('answer');
+  buzzer.hidden = !live.buzzerVraag;
+  options.hidden = Boolean(live.buzzerVraag || live.lijst);
+  answerInput.hidden = Boolean(live.buzzerVraag || live.lijst);
+  answerInput.required = !answerInput.hidden;
+  if (live.buzzerVraag) {
+    if (!live.buzzer) {
+      if (live.buzzered?.[mijn]) {
+        buzzer.innerHTML = '<p role="status">Jullie hebben al gebuzzerd. Wacht op de volgende vraag.</p>';
+      } else {
+        buzzer.innerHTML = '<button type="button" id="buzz-in">BUZZER!</button><p id="buzzer-status" role="status"></p>';
+        el('buzz-in').addEventListener('click', () => {
+          el('buzz-in').disabled = true;
+          db.ref('live/buzzer').transaction(current => current || mijn).then(result => {
+            if (!result.committed && el('buzzer-status')) el('buzzer-status').textContent = 'Een ander team was eerder, of de vraag is gesloten.';
+          }).catch(fout);
+        });
+      }
+      form.hidden = true;
+    } else if (live.buzzer === mijn) {
+      buzzer.innerHTML = '<p class="buzzer-winner" role="status">Jullie waren als eerste! Roep jullie antwoord hardop.</p>';
+      form.hidden = true;
+    } else {
+      buzzer.innerHTML = `<p role="status">${esc(state.teams[live.buzzer]?.naam || 'Een ander team')} was als eerste. Geef de ruimte aan het team.</p>`;
+      form.hidden = true;
+    }
+  } else if (live.lijst) {
+    buzzer.hidden = true;
+    const items = el('list-answer-items');
+    const editor = el('list-answer-editor');
+    editor.hidden = false;
+    const nameInput = el('list-name-input');
+    const sendButton = el('list-send-name');
+    const status = el('list-entry-status');
+    let listSendPending = false;
+    function updateSendAvailability() {
+      sendButton.disabled = listSendPending || !state.live?.open ||
+        (state.live.einde != null && state.live.einde <= nu());
+    }
+    el('answer-submit').hidden = true;
+    updateSendAvailability();
+    form.hidden = false;
+    form.addEventListener('submit', event => event.preventDefault());
+    nameInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        sendButton.click();
+      }
+    });
+    function renderSubmittedNames() {
+      items.replaceChildren();
+      ownListNames.forEach(name => {
+        const row = document.createElement('li');
+        row.className = 'list-answer-row';
+        const label = document.createElement('span');
+        label.textContent = name;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Verwijder';
+        remove.setAttribute('aria-label', `Verwijder ${name}`);
+        remove.addEventListener('click', () => {
+          if (!ownListRef) return;
+          remove.disabled = true;
+          status.textContent = `Verwijderen: ${name}…`;
+          ownListRef.transaction(current => {
+            const names = storedListNames(current).filter(stored => norm(stored) !== norm(name));
+            return names.length ? names.join(', ') : null;
+          }).then(result => {
+            ownListNames = storedListNames(result.snapshot.val());
+            status.textContent = `Verwijderd: ${name}`;
+            renderSubmittedNames();
+          }).catch(error => {
+            status.textContent = `Verwijderen mislukt: ${error.message}`;
+            remove.disabled = false;
+          });
+        });
+        row.append(label, remove);
+        items.append(row);
+      });
+    }
+    sendButton.addEventListener('click', () => {
+      const name = nameInput.value.trim();
+      if (!name) {
+        status.textContent = 'Vul eerst een naam in.';
+        nameInput.focus();
+        return;
+      }
+      if (/[,\n;]/.test(name)) {
+        status.textContent = 'Verstuur elke naam apart.';
+        nameInput.focus();
+        return;
+      }
+      if (!ownListRef) {
+        status.textContent = 'De lijstvraag is niet meer actief.';
+        return;
+      }
+      if (ownListNames.some(stored => norm(stored) === norm(name))) {
+        status.textContent = 'Deze naam is al verstuurd.';
+        return;
+      }
+      listSendPending = true;
+      updateSendAvailability();
+      status.textContent = `Versturen: ${name}…`;
+      ownListRef.transaction(current => {
+        const names = storedListNames(current);
+        if (!names.some(stored => norm(stored) === norm(name))) names.push(name);
+        return names.join(', ');
+      }).then(result => {
+        ownListNames = storedListNames(result.snapshot.val());
+        if (!ownListNames.some(stored => norm(stored) === norm(name))) {
+          throw new Error('De naam is niet opgeslagen.');
+        }
+        nameInput.value = '';
+        status.textContent = `Verstuurd: ${name}`;
+        renderSubmittedNames();
+        nameInput.focus();
+      }).catch(error => {
+        status.textContent = `Versturen mislukt: ${error.message}`;
+      }).finally(() => {
+        listSendPending = false;
+        updateSendAvailability();
+      });
+    });
+    if (ownListQid !== live.qid) {
+      if (ownListRef) stopListSubscription();
+      ownListQid = live.qid;
+      ownListNames = [];
+      ownListRef = db.ref(`antwoorden/${live.qid}/${mijn}`);
+      ownListHandler = snapshot => {
+        ownListNames = storedListNames(snapshot.val());
+        updateSendAvailability();
+        renderSubmittedNames();
+      };
+      ownListRef.on('value', ownListHandler, error => {
+        status.textContent = `Lijst laden mislukt: ${error.message}`;
+        fout(error);
+      });
+    }
+  } else if (live.opties) {
+    buzzer.hidden = true;
     options.innerHTML = live.opties.map(option => `<button data-antwoord="${esc(option)}">${esc(option)}</button>`).join('');
     options.querySelectorAll('[data-antwoord]').forEach(button => button.addEventListener('click', () => stuur(button.dataset.antwoord)));
     form.hidden = true;
   } else {
+    buzzer.hidden = true;
     form.hidden = false;
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -182,7 +320,6 @@ function kiesTeam() {
     if (bestaand) {
       mijn = bestaand[0];
       localStorage.setItem('team', mijn);
-      teamBevestigen = true;
       getekend = '';
       teken();
       return;
@@ -194,7 +331,6 @@ function kiesTeam() {
         state.teams[team] = { naam, avatar, uid: auth.currentUser.uid };
         mijn = team;
         localStorage.setItem('team', team);
-        teamBevestigen = true;
         getekend = '';
         teken();
       })
@@ -203,6 +339,20 @@ function kiesTeam() {
         alert('Team aanmelden is niet gelukt: ' + error.message);
       });
   });
+}
+
+function storedListNames(value) {
+  return typeof value === 'string'
+    ? value.split(/[,\n;]/).map(name => name.trim()).filter(Boolean)
+    : [];
+}
+
+function stopListSubscription() {
+  if (ownListRef && ownListHandler) ownListRef.off('value', ownListHandler);
+  ownListRef = null;
+  ownListHandler = null;
+  ownListQid = null;
+  ownListNames = [];
 }
 
 function updateAvatarAvailability() {
@@ -237,6 +387,14 @@ function scherm(live) {
     el('screen-round').textContent = live.ronde;
     el('screen-value').textContent = `${waardeVan(live)} ${waardeVan(live) === 1 ? 'punt' : 'punten'}`;
     el('screen-question-text').textContent = live.vraag;
+    const buzzer = el('screen-buzzer');
+    const buzzerTeam = state.teams[live.buzzer];
+    buzzer.hidden = !live.buzzerVraag || !live.buzzer;
+    el('screen-buzzer-avatar').textContent = buzzerTeam?.avatar || '⭐';
+    el('screen-buzzer-message').textContent = live.buzzer
+      ? `${buzzerTeam?.naam || 'Een team'} heeft gebuzzerd!`
+      : '';
+    el('screen-timer').hidden = Boolean(live.buzzerVraag);
     el('screen-options').innerHTML = (live.opties || []).map(option => `<h2>${esc(option)}</h2>`).join('');
     el('answer-count').textContent = `Antwoorden binnen: ${aantalAntwoorden} ${aantalAntwoorden === 1 ? 'team' : 'teams'}`;
     maakTeamStrip(el('screen-teams'), Object.keys(state.antwoorden[live.qid] || {}));
@@ -260,16 +418,35 @@ const goed = (antwoord, lijst) => lijst.some(juist => {
 });
 const getal = text => parseFloat(String(text).replace(/[^\d,-]/g, '').replace(',', '.'));
 
+function scoreLijst(antwoord, vraag) {
+  const namen = vraag.antwoord[0].split(',').map(naam => naam.trim()).filter(Boolean);
+  const genoemd = String(antwoord).split(/[,\n;]/).map(naam => naam.trim()).filter(Boolean);
+  const gebruikt = new Set();
+  let goedGeteld = 0;
+  for (const naam of genoemd) {
+    const index = namen.findIndex((juist, i) => !gebruikt.has(i) && goed(naam, [juist]));
+    if (index !== -1) {
+      gebruikt.add(index);
+      goedGeteld++;
+    }
+  }
+  return Math.min(vraag.punten, Math.floor(goedGeteld / 3));
+}
+
 function sluit() {
   const live = state.live, vraag = state.vragen[Number(live.qid.slice(1))];
   const antwoorden = Object.entries(state.antwoorden[live.qid] || {}), punten = {};
-  const updates = [db.ref('live/open').set(false)];
-  if (!vraag.open) {
+  const updates = [db.ref('live').update({ open: false, antwoord: vraag.antwoord[0] })];
+  if (!vraag.open && !vraag.buzzer) {
     if (vraag.schat) {
       const verschillen = antwoorden.map(([team, antwoord]) => [team, Math.abs(getal(antwoord) - getal(vraag.antwoord[0]))]).filter(x => !isNaN(x[1]));
       const beste = Math.min(...verschillen.map(x => x[1]));
       verschillen.forEach(([team, verschil]) => punten[team] = verschil === beste ? vraag.punten : 0);
-    } else antwoorden.forEach(([team, antwoord]) => punten[team] = goed(antwoord, vraag.antwoord) ? vraag.punten : 0);
+    } else if (vraag.lijst) {
+      antwoorden.forEach(([team, antwoord]) => punten[team] = scoreLijst(antwoord, vraag));
+    } else {
+      antwoorden.forEach(([team, antwoord]) => punten[team] = goed(antwoord, vraag.antwoord) ? vraag.punten : 0);
+    }
     updates.push(db.ref('punten/' + live.qid).set(punten));
   }
   Promise.all(updates).catch(fout);
@@ -280,6 +457,19 @@ function host() {
   const index = live ? Number(live.qid.slice(1)) : -1;
   const vraag = live ? state.vragen[index] : null;
   view('host');
+  const music = el('host-music');
+  music.hidden = !live?.link || Boolean(live.buzzer);
+  if (live?.link && !live.buzzer) {
+    if (musicPlayer && musicQid === live.qid) {
+      music.append(musicPlayer, maakStopMuziekKnop());
+    } else {
+      const play = document.createElement('button');
+      play.type = 'button';
+      play.textContent = 'Speel muziek af';
+      play.addEventListener('click', () => startMusic(live.link, live.qid, music));
+      music.replaceChildren(play);
+    }
+  }
   const advance = el('advance');
   advance.textContent = live ? 'Volgende vraag' : 'Start quiz';
   if (avatarMigratieActief) advance.textContent = 'Teams klaarmaken…';
@@ -288,9 +478,22 @@ function host() {
   advance.addEventListener('click', () => openVraag(index + 1));
   el('close-question').disabled = !live?.open;
   el('close-question').addEventListener('click', sluit);
-  el('show-answer').disabled = !live || live.open;
-  el('show-answer').addEventListener('click', () => {
-    if (vraag) db.ref('live/antwoord').set(vraag.antwoord[0]).catch(fout);
+  const resetBuzzer = el('reset-buzzer');
+  resetBuzzer.hidden = !vraag?.buzzer || !live?.open || !live?.buzzer;
+  resetBuzzer.addEventListener('click', () => {
+    if (!live?.buzzer || !live.open) return;
+    resetBuzzer.disabled = true;
+    db.ref('live').transaction(current => {
+      if (!current || !current.open || current.qid !== live.qid || current.buzzer !== live.buzzer) return;
+      current.buzzered = current.buzzered || {};
+      current.buzzered[live.buzzer] = true;
+      current.buzzer = null;
+      return current;
+    }).then(result => {
+      if (!result.committed) el('host-scoring-help').textContent = 'De buzzer kon niet worden gereset; controleer de huidige vraag.';
+    }).catch(fout).finally(() => {
+      if (el('reset-buzzer')) el('reset-buzzer').disabled = false;
+    });
   });
   el('toggle-stand').addEventListener('click', () => {
     if (live) db.ref('live/stand').set(!live.stand).catch(fout);
@@ -304,18 +507,22 @@ function host() {
   el('host-value').textContent = vraag ? `Deze vraag is ${vraag.punten} ${vraag.punten === 1 ? 'punt' : 'punten'}` : '';
   el('correct-answer').textContent = vraag ? `Goede antwoord: ${vraag.antwoord.join(' / ')}` : '';
   const scoringHelp = el('host-scoring-help');
-  scoringHelp.hidden = !vraag?.open;
-  scoringHelp.textContent = vraag?.open
+  const handmatigNakijken = Boolean(vraag?.open || vraag?.buzzer);
+  scoringHelp.hidden = !handmatigNakijken;
+  scoringHelp.textContent = handmatigNakijken
     ? live.open
-      ? 'Sluit eerst de vraag; daarna kun je per team punten toekennen.'
+      ? vraag.buzzer
+        ? 'Luister naar het mondelinge antwoord. Reset de buzzer bij een fout antwoord; dat team kan niet opnieuw buzzeren. Sluit de vraag als je klaar bent.'
+        : 'Sluit eerst de vraag; daarna kun je per team punten toekennen.'
       : `Ken per team 0 t/m ${vraag.punten} punten toe in de tabel.`
     : '';
-  const rows = state.antwoorden[live?.qid] || {};
+  const rows = { ...(state.antwoorden[live?.qid] || {}) };
+  if (vraag?.buzzer && live.buzzer) rows[live.buzzer] = 'Antwoord wordt mondeling gegeven';
   el('host-answers').innerHTML = Object.entries(rows).map(([team, antwoord]) => {
     const score = state.punten[live.qid]?.[team];
     const gegevens = state.teams[team];
     const teamNaam = gegevens?.naam || team;
-    const puntenCel = vraag.open
+    const puntenCel = handmatigNakijken
       ? `<select data-punt="${esc(team)}" aria-label="Punten voor ${esc(teamNaam)}" ${live.open ? 'disabled' : ''}>
           <option value="" disabled ${score == null ? 'selected' : ''}>${live.open ? 'Wacht tot sluiten' : 'Nakijken'}</option>
           ${Array.from({ length: vraag.punten + 1 }, (_, aantal) => `<option value="${aantal}" ${score === aantal ? 'selected' : ''}>${aantal} / ${vraag.punten}</option>`).join('')}
@@ -390,15 +597,105 @@ function openVraag(index) {
     vraag: vraag.vraag,
     punten: vraag.punten,
     opties: vraag.opties || null,
+    lijst: Boolean(vraag.lijst),
+    buzzerVraag: Boolean(vraag.buzzer),
+    link: vraag.link || null,
     open: true,
-    einde: nu() + (vraag.tijd || 45) * 1000,
+    einde: vraag.buzzer ? null : nu() + (vraag.tijd || 45) * 1000,
   }).catch(fout);
+}
+
+function startMusic(link, qid, container) {
+  let url;
+  try {
+    url = new URL(link, location.href);
+  } catch {
+    container.textContent = 'De muzieklink is ongeldig.';
+    return;
+  }
+  if (!['http:', 'https:'].includes(url.protocol)) {
+    container.textContent = 'Gebruik een http- of https-link voor de muziek.';
+    return;
+  }
+
+  stopMusic();
+  musicQid = qid;
+  const extensie = url.pathname.toLowerCase().match(/\.([^.\/]+)$/)?.[1];
+  if (extensie === 'mp3' || extensie === 'mp4') {
+    const speler = document.createElement(extensie === 'mp3' ? 'audio' : 'video');
+    musicPlayer = speler;
+    speler.controls = true;
+    speler.preload = 'auto';
+    if (extensie === 'mp4') speler.playsInline = true;
+    speler.src = url.href;
+    speler.addEventListener('error', () => {
+      if (musicPlayer === speler) {
+        container.insertAdjacentText('beforeend', ' Bestand kan niet worden afgespeeld; controleer de link en het formaat.');
+      }
+    });
+  } else {
+    const id = youtubeVideoId(url);
+    if (!id) {
+      musicQid = null;
+      container.textContent = 'Gebruik een mp3- of mp4-bestand als muzieklink.';
+      return;
+    }
+    musicPlayer = document.createElement('iframe');
+    musicPlayer.title = 'Muziek voor de buzzer-vraag';
+    musicPlayer.allow = 'autoplay; encrypted-media';
+    musicPlayer.src = `https://www.youtube.com/embed/${id}?autoplay=1&controls=0&playsinline=1&rel=0`;
+  }
+  const muziekElement = musicPlayer;
+  container.replaceChildren(muziekElement, maakStopMuziekKnop());
+  if (muziekElement instanceof HTMLMediaElement) {
+    muziekElement.play().catch(() => {
+      if (musicPlayer === muziekElement) {
+        container.insertAdjacentText('beforeend', ' Afspelen is geblokkeerd; gebruik de spelerknop.');
+      }
+    });
+  }
+}
+
+function youtubeVideoId(url) {
+  if (url.hostname === 'youtu.be') return url.pathname.slice(1).match(/^[\w-]{11}$/)?.[0] || null;
+  if (!['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)) return null;
+  const id = url.pathname === '/watch' ? url.searchParams.get('v') : url.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1];
+  return id && /^[\w-]{11}$/.test(id) ? id : null;
+}
+
+function maakStopMuziekKnop() {
+  const stop = document.createElement('button');
+  stop.type = 'button';
+  stop.textContent = 'Stop muziek';
+  stop.addEventListener('click', () => {
+    stopMusic();
+    teken();
+  });
+  return stop;
+}
+
+function stopMusic() {
+  if (!musicPlayer) return;
+  if (musicPlayer instanceof HTMLMediaElement) {
+    musicPlayer.pause();
+    musicPlayer.removeAttribute('src');
+    musicPlayer.load();
+  } else {
+    musicPlayer.contentWindow?.postMessage(JSON.stringify({
+      event: 'command',
+      func: 'stopVideo',
+      args: [],
+    }), 'https://www.youtube.com');
+  }
+  musicPlayer.remove();
+  musicPlayer = null;
+  musicQid = null;
 }
 
 setInterval(() => {
   const maat = document.querySelector('.maat'), live = state.live;
-  if (!maat || !live) return;
+  if (!maat || !live || live.buzzerVraag) return;
   const rest = live.open ? Math.max(0, live.einde - nu()) : 0;
   maat.style.setProperty('--resterend', `${Math.min(1, rest / 45000) * 100}%`);
-  if (rol === 'team' && !rest) app.querySelectorAll('button,#answer').forEach(element => element.disabled = true);
+  if (rol === 'team' && !rest) app.querySelectorAll('button,input').forEach(element => element.disabled = true);
 }, 200);

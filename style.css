@@ -236,6 +236,62 @@ form {
     margin: 1rem auto 0
 }
 
+.list-answer-editor {
+    margin: .75rem 0
+}
+
+.list-answer-editor p {
+    margin: .5rem 0;
+    font-size: .95rem
+}
+
+.list-answer-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem
+}
+
+.list-answer-entry input {
+    flex: 1 1 10rem;
+    min-width: 0;
+    margin: 0
+}
+
+.list-answer-entry button {
+    min-height: 2.8rem;
+    padding: .55rem .8rem;
+    font-size: .95rem
+}
+
+.list-answer-items {
+    display: grid;
+    gap: .45rem;
+    margin: .75rem 0 0;
+    padding: 0;
+    list-style: none
+}
+
+.list-answer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .35rem 0;
+    border-bottom: 1px solid var(--lijn)
+}
+
+.list-answer-row span {
+    overflow-wrap: anywhere
+}
+
+.list-answer-row button,
+#list-send-name {
+    min-height: 2.8rem;
+    padding: .55rem .8rem;
+    font-size: .95rem
+}
+
 .avatar-picker {
     width: 100%;
     min-width: 0;
@@ -358,6 +414,73 @@ button:disabled {
     min-height: 4.5rem;
     text-align: left;
     font-size: clamp(1.05rem, 3vw, 1.5rem)
+}
+
+.team-buzzer,
+.host-music {
+    margin: 1rem auto;
+    text-align: center
+}
+
+.host-music {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .75rem
+}
+
+.host-music[hidden] {
+    display: none
+}
+
+.team-buzzer button {
+    min-width: min(100%, 16rem);
+    min-height: 5rem;
+    background: var(--geel);
+    font-size: clamp(1.5rem, 5vw, 2.5rem)
+}
+
+.buzzer-winner {
+    color: var(--geel);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 800
+}
+
+.screen-buzzer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    margin: .25rem 0;
+    color: var(--geel);
+    font-size: clamp(1.5rem, 5vh, 3rem);
+    font-weight: 800
+}
+
+.screen-buzzer[hidden],
+.rolmaat[hidden] {
+    display: none
+}
+
+.screen-buzzer-avatar {
+    flex: 0 0 auto;
+    font-size: 1.25em
+}
+
+.host-music audio {
+    width: min(100%, 560px)
+}
+
+.host-music video {
+    width: min(100%, 560px);
+    max-height: min(45vh, 420px);
+    background: #000
+}
+
+.host-music iframe {
+    width: min(100%, 560px);
+    height: clamp(120px, 26vh, 300px);
+    border: 0
 }
 
 #screen-options {

@@ -64,25 +64,25 @@
     </section>
   </template>
 
-  <template id="team-confirmation">
-    <section class="center">
-      <p class="round-label">Team aangemeld</p>
-      <span id="team-confirm-avatar" class="team-avatar" aria-hidden="true"></span>
-      <h1 id="team-confirm-name"></h1>
-      <p>Dit is jullie team. Jullie avatar en naam staan op het grote scherm.</p>
-      <button id="team-confirm-continue">Verder</button>
-    </section>
-  </template>
-
   <template id="team-question">
     <section>
       <p id="team-value" class="value-badge"></p>
       <h2 id="team-question-text"></h2>
-      <div class="rolmaat"><div class="maat"></div></div>
+      <div id="team-timer" class="rolmaat"><div class="maat"></div></div>
+      <div id="team-buzzer" class="team-buzzer" hidden></div>
       <div id="team-options" class="opties"></div>
       <form id="answer-form" hidden>
         <input id="answer" maxlength="200" placeholder="Jullie antwoord" required>
-        <button type="submit">Verstuur</button>
+        <div id="list-answer-editor" class="list-answer-editor" hidden>
+          <p>Verstuur elke naam apart. Je kunt verstuurde namen hieronder verwijderen.</p>
+          <div class="list-answer-entry">
+            <input id="list-name-input" maxlength="40" placeholder="Naam" aria-label="Naam voor de lijst">
+            <button id="list-send-name" type="button">Verstuur naam</button>
+          </div>
+          <p id="list-entry-status" role="status"></p>
+          <ul id="list-answer-items" class="list-answer-items" aria-label="Verstuurde namen"></ul>
+        </div>
+        <button id="answer-submit" type="submit">Verstuur</button>
       </form>
       <p id="answer-status" role="status"></p>
     </section>
@@ -102,8 +102,12 @@
       <p id="screen-round" class="round-label"></p>
       <p id="screen-value" class="value-badge"></p>
       <h1 id="screen-question-text"></h1>
+      <p id="screen-buzzer" class="screen-buzzer" role="status" hidden>
+        <span id="screen-buzzer-avatar" aria-hidden="true"></span>
+        <span id="screen-buzzer-message"></span>
+      </p>
       <div id="screen-options"></div>
-      <div class="rolmaat"><div class="maat"></div></div>
+      <div id="screen-timer" class="rolmaat"><div class="maat"></div></div>
       <p id="answer-count"></p>
       <div id="screen-teams"></div>
       <h1 id="screen-answer"></h1>
@@ -124,9 +128,10 @@
       <div class="host-actions">
         <button id="advance">Start quiz</button>
         <button id="close-question" disabled>Sluit en kijk na</button>
-        <button id="show-answer" disabled>Toon antwoord</button>
+        <button id="reset-buzzer" hidden>Reset buzzer</button>
         <button id="toggle-stand">Stand aan/uit</button>
       </div>
+      <div id="host-music" class="host-music" hidden></div>
       <p id="host-value" class="value-badge"></p>
       <h2 id="correct-answer"></h2>
       <p id="host-scoring-help" class="host-scoring-help" role="status" hidden></p>

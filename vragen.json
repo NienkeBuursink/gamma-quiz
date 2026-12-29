@@ -1,53 +1,602 @@
 [
+  {
+    "ronde": "Gamma",
+    "vraag": "In welk jaar opende de eerste GAMMA?",
+    "punten": 1,
+    "opties": [
+      "1967",
+      "1971",
+      "1979",
+      "1985"
+    ],
+    "antwoord": [
+      "1971"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "In welke stad opende de allereerste GAMMA?",
+    "punten": 2,
+    "open": true,
+    "antwoord": [
+      "Breda"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Hoeveel verfspecialisten lopen er rond bij GAMMA Hoorn?",
+    "punten": 1,
+    "schat": true,
+    "antwoord": [
+      "5"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Hoeveel personeelsleden had GAMMA Hoorn in dienst op 31 december 2026?",
+    "punten": 3,
+    "schat": true,
+    "antwoord": [
+      "CHECK"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Hoeveel m² GAMMA XXB-laminaat is er in 2026 verkocht?",
+    "punten": 3,
+    "schat": true,
+    "antwoord": [
+      "CHECK"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Hoe hoog was de jaaromzet in 2026 van GAMMA Hoorn (winkel + web) in euro’s?",
+    "punten": 3,
+    "schat": true,
+    "antwoord": [
+      "CHECK"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Hoeveel kerstbomen heeft GAMMA Hoorn dit jaar verkocht?",
+    "punten": 3,
+    "schat": true,
+    "antwoord": [
+      "CHECK"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Welk product wordt in dit filiaal het vaakst gestolen?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "CHECK"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Wat is het goedkoopste verfmerk bij GAMMA?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "OK"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Waar staat GAMMA voor?",
+    "punten": 1,
+    "opties": [
+      "Gereedschap, Aanbouw, Materialen, Machines en Accessoires",
+      "Gemeenschappelijke Aankoop Maatschappij voor Materialen",
+      "Het is geen afkorting, maar een merknaam"
+    ],
+    "antwoord": [
+      "Het is geen afkorting, maar een merknaam"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Wie was vóór Lucas een van de drie leidinggevenden?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Albin"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Hoeveel GAMMA-bouwmarkten zijn er ongeveer in Nederland en België samen?",
+    "punten": 2,
+    "schat": true,
+    "antwoord": [
+      "CHECK: er staat online niet echt een antwoord. kunnen we dit nakijken?"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Hoeveel pakken stroopwafels heeft Noah in totaal gekocht?",
+    "punten": 2,
+    "schat": true,
+    "antwoord": [
+      "99"
+    ]
+  },
+  {
+    "ronde": "Gamma",
+    "vraag": "Wie is de langstwerkende flexmedewerker?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Thomas"
+    ]
+  },
+  {
+    "ronde": "Muziek",
+    "vraag": "Welke artiest werd in 2025 wereldwijd het meest gestreamd op Spotify?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Bad Bunny"
+    ]
+  },
+  {
+    "ronde": "Muziek",
+    "vraag": "Van welke Britse band is Chris Martin de zanger?",
+    "punten": 2,
+    "open": true,
+    "antwoord": [
+      "Coldplay"
+    ]
+  },
+  {
+    "ronde": "Muziek",
+    "vraag": "Welke Nederlandse zangeres bracht in augustus 2026 haar tweede album ‘Superstar’ uit?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Roxy Dekker"
+    ]
+  },
+  {
+    "ronde": "Muziek",
+    "vraag": "Welke zanger van ‘Driving Home for Christmas’ overleed in december 2025?",
+    "punten": 2,
+    "open": true,
+    "antwoord": [
+      "Chris Rea"
+    ]
+  },
+  {
+    "ronde": "Muziek",
+    "vraag": "Hoe heette het landgoed van Michael Jackson?",
+    "punten": 2,
+    "open": true,
+    "antwoord": [
+      "Neverland / Neverland Ranch"
+    ]
+  },
+  {
+    "ronde": "Muziek",
+    "vraag": "Over welke zanger gaat de film ‘Rocketman’?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Elton John"
+    ]
+  },
+  {
+    "ronde": "Muziek",
+    "vraag": "Welke ‘Girls’ kregen eigen postzegels voor hun dertigjarig bestaan?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "The Spice Girls"
+    ]
+  },
+  {
+    "ronde": "Muziek",
+    "vraag": "In welke Nederlandse stad vind je poppodium VERA?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Groningen"
+    ]
+  },
+{
+    "ronde": "Muziek",
+    "vraag": "Buzzer: raad de titel en artiest",
+    "punten": 2,
+    "buzzer": true,
+    "link": "media/under-pressure.mp3",
+    "antwoord": [
+      "Under Pressure - Queen & David Bowie"
+    ]
+  },
+  {
+    "ronde": "Muziek",
+    "vraag": "Buzzer: raad de titel en artiest van de !Nederlandstalige! versie van dit lied",
+    "punten": 2,
+    "buzzer": true,
+    "link": "media/frankfurt-oder.mp3",
+    "antwoord": [
+      "Zoutelande - Blof (ft. Geike Arnaert)"
+    ]
+  },
+  {
+    "ronde": "Muziek",
+    "vraag": "Buzzer: raad de titel en artiest",
+    "punten": 2,
+    "buzzer": true,
+    "link": "media/never-gonna-give-you-up.mp3",
+    "antwoord": [
+      "Never Gonna Give You Up - Rick Astley"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Wat is de officiële munteenheid van Japan?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Yen"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Hoeveel sterren staan er op de vlag van de Europese Unie?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "12"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Wat is het grootste Nederlandse Waddeneiland?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Texel"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Welke populaire socialmedia-app heeft een spookje in het logo?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Snapchat"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Waar is de onderkant van de pizza van gemaakt in het lied ‘Pizza’ van André van Duin?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Karton"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Wat is de echte naam van de superheld Spider-Man?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Peter Parker"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Welk land heeft de meeste medailles in de olympische geschiedenis?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Verenigde Staten"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Wie schilderde ‘De sterrennacht’?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Vincent van Gogh"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Waar staat de afkorting WWW voor?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "World Wide Web"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Welke cocktail maak je met rum, munt, suiker, limoen en bruiswater?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Mojito"
+    ]
+  },
+  {
+    "ronde": "Algemene kennis",
+    "vraag": "Wat is het snelste dier op land?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Cheetah / Jachtluipaard"
+    ]
+  },
+{
+    "ronde": "Algemene kennis",
+    "vraag": "Noem de 9 leden van het reisgenootschap uit ‘The Lord of the Rings’ (1 punt per 3 goede antwoorden)",
+    "punten": 3,
+    "open": true,
+    "tijd": 60,
+    "lijst": true,
+    "antwoord": [
+      "Frodo, Sam, Merry, Pippin, Gandalf, Aragorn, Legolas, Gimli, Boromir"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "In welk jaar was de Watersnoodramp?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "1953"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "Op welke heuvel ligt het hoogste punt van Nederland, ruim 320 meter boven NAP?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Vaalserberg",
+      "De Vaalserberg"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "Wat is het grootste meer van Nederland?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "IJsselmeer"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "De uitvinder van bluetooth is een Nederlander.",
+    "punten": 1,
+    "opties": [
+      "Waar",
+      "Niet waar"
+    ],
+    "antwoord": [
+      "Waar"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "Zijn er meer kippen of varkens in Nederland?",
+    "punten": 1,
+    "opties": [
+      "Kippen",
+      "Varkens"
+    ],
+    "antwoord": [
+      "Kippen"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "In welke stad werden de Olympische Spelen van 1928 gehouden?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Amsterdam"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "In welke provincie vind je de Oostvaardersplassen?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Flevoland"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "Welke Nederlandse stad wordt de Sleutelstad genoemd?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Leiden"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "Op welk eiland staat vuurtoren Eierland?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Texel"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "Wie is de troonopvolger van koning Willem-Alexander?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Prinses Amalia"
+    ]
+  },
+  {
+    "ronde": "Nederland",
+    "vraag": "Welke Nederlandse provincie heeft de meeste inwoners?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Zuid-Holland"
+    ]
+  },
     {
-        "ronde": "Gamma",
-        "vraag": "In welk jaar opende de eerste GAMMA?",
-        "punten": 1,
-        "opties": [
-            "1967",
-            "1971",
-            "1979",
-            "1985"
-        ],
-        "antwoord": [
-            "1971"
-        ]
-    },
-    {
-        "ronde": "Gamma",
-        "vraag": "Hoeveel pakken stroopwafels heeft Noah in totaal gekocht?",
-        "punten": 3,
-        "schat": true,
-        "antwoord": [
-            "99"
-        ]
-    },
-    {
-        "ronde": "Muziek",
-        "vraag": "Van welke Britse band is Chris Martin de zanger?",
-        "punten": 2,
-        "open": true,
-        "antwoord": [
-            "Coldplay"
-        ]
-    },
-    {
-        "ronde": "Nederland",
-        "vraag": "Welke koning regeerde van 1815 tot 1840?",
-        "punten": 1,
-        "antwoord": [
-            "Willem I",
-            "Willem 1",
-            "Willem de eerste"
-        ]
-    },
-    {
-        "ronde": "Sport",
-        "vraag": "Hoeveel punten is de bullseye waard bij darts?",
-        "punten": 1,
-        "open": true,
-        "antwoord": [
-            "50 punten"
-        ]
-    }
+    "ronde": "Nederland",
+    "vraag": "In welk jaar won Nederland het EK voetbal (mannen)?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "1988"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Welke coureur won in augustus 2026 de (voorlopig) laatste Grand Prix van Nederland?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Lando Norris"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Welke kleur cap draagt de keeper bij waterpolo?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Rood"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Hoeveel punten is de bullseye waard bij darten?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "50"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Wat is de nationale zomersport van Canada?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Lacrosse"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Wie speelde de meeste interlands voor het Nederlands mannenelftal?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Wesley Sneijder"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Uit welk land komt Novak Djokovic?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Servië"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Wat is de langste individuele afstand bij het langebaanschaatsen voor mannen in kilometers?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "10 kilometer"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Welke man heeft sinds 2009 het wereldrecord op de 100 meter sprint?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Usain Bolt"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Wat is de populairste sport in India?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Cricket"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Hoe noem je drie strikes achter elkaar bij bowlen?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Turkey"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Hoe heet het grootste topsporttrainingscentrum van Nederland?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Sportcentrum Papendal"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Hoeveel punten levert een touchdown op bij American football?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "6"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Touwtrekken was ooit een olympische sport.",
+    "punten": 1,
+    "opties": [
+      "Waar",
+      "Niet waar"
+    ],
+    "antwoord": [
+      "Waar"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Hoe heet het voetbalstadion van FC Utrecht?",
+    "punten": 1,
+    "open": true,
+    "antwoord": [
+      "Stadion Galgenwaard"
+    ]
+  },
+  {
+    "ronde": "Sport",
+    "vraag": "Uit welke drie sporten bestaat een triatlon?",
+    "punten": 2,
+    "open": true,
+    "antwoord": [
+      "Zwemmen, fietsen en hardlopen"
+    ]
+  }
 ]
