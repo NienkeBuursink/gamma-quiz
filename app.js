@@ -74,10 +74,24 @@ const totaal = team => Object.values(state.punten).reduce((som, vraag) => som + 
 const waardeVan = live => live.punten ?? state.vragen[Number(live.qid.slice(1))]?.punten ?? 1;
 
 function maakStand(container) {
-  container.innerHTML = `<div class="team-score-grid">${Object.entries(state.teams).map(([team, gegevens]) => {
-    const score = totaal(team);
-    return `<article class="team-score-card"><span class="team-avatar" aria-hidden="true">${esc(gegevens.avatar || '⭐')}</span><h2>${esc(gegevens.naam)}</h2><p class="team-score">${score} ${score === 1 ? 'punt' : 'punten'}</p></article>`;
-  }).join('')}</div>`;
+  const teams = Object.entries(state.teams)
+    .map(([id, gegevens]) => ({ id, gegevens, score: totaal(id) }))
+    .sort((a, b) => b.score - a.score || a.gegevens.naam.localeCompare(b.gegevens.naam, 'nl'));
+  const kaart = ({ gegevens, score }) =>
+    `<article class="team-score-card"><span class="team-avatar" aria-hidden="true">${esc(gegevens.avatar || '⭐')}</span><h2>${esc(gegevens.naam)}</h2><p class="team-score">${score} ${score === 1 ? 'punt' : 'punten'}</p></article>`;
+  const podium = [
+    { team: teams[1], plaats: 2, medaille: '🥈' },
+    { team: teams[0], plaats: 1, medaille: '🥇' },
+    { team: teams[2], plaats: 3, medaille: '🥉' },
+  ].filter(item => item.team);
+  const overigeTeams = teams.slice(3);
+
+  container.innerHTML = `<div class="standings">
+    <div class="standings-podium">${podium.map(({ team, plaats, medaille }) =>
+      `<div class="podium-place podium-place-${plaats}"><p class="podium-label">${medaille} ${plaats}e plaats</p>${kaart(team)}</div>`
+    ).join('')}</div>
+    <div class="team-score-grid">${overigeTeams.map(team => kaart(team)).join('')}</div>
+  </div>`;
 }
 
 function maakTeamStrip(container, teamIds = Object.keys(state.teams)) {

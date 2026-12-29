@@ -603,6 +603,44 @@ button:disabled {
     margin-top: 2rem
 }
 
+.standings-podium {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: .75rem;
+    width: min(100%, 900px);
+    margin: .5rem auto 0;
+    padding-bottom: 1.7rem
+}
+
+.podium-place {
+    min-width: 0;
+    text-align: center
+}
+
+.podium-place-1 {
+    grid-column: 2;
+    grid-row: 1
+}
+
+.podium-place-2 {
+    grid-column: 1;
+    grid-row: 1;
+    transform: translateY(.85rem)
+}
+
+.podium-place-3 {
+    grid-column: 3;
+    grid-row: 1;
+    transform: translateY(1.7rem)
+}
+
+.podium-label {
+    margin: 0 0 .4rem;
+    color: var(--geel);
+    font-weight: 800
+}
+
 .team-score-card {
     display: flex;
     flex-direction: column;
@@ -753,6 +791,24 @@ body.scherm-mode .screen-scores .team-score-grid {
     width: 100%
 }
 
+body.scherm-mode .screen-scores .standings-podium {
+    gap: clamp(.25rem, .8vw, .65rem);
+    padding-bottom: clamp(.65rem, 3vh, 3rem)
+}
+
+body.scherm-mode .screen-scores .podium-place-2 {
+    transform: translateY(.4rem)
+}
+
+body.scherm-mode .screen-scores .podium-place-3 {
+    transform: translateY(.8rem)
+}
+
+body.scherm-mode .screen-scores .podium-label {
+    margin-bottom: .15rem;
+    font-size: clamp(.65rem, 1.5vh, .9rem)
+}
+
 body.scherm-mode .screen-scores .team-score-card {
     padding: clamp(.35rem, 1vh, .75rem) .4rem;
     border-radius: 14px
@@ -820,9 +876,14 @@ td button {
 }
 
 .danger {
-    margin-top: 1.5rem;
-    background: #e85c5c;
-    color: #250d16
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 1.5rem 0 0 auto;
+    background: transparent;
+    border: 1px dashed #ff000070;
+    font-weight: 10;
+    color: #ff000070
 }
 
 @media (max-width: 600px) {
