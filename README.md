@@ -2,9 +2,9 @@
 
 ## Quiz openen
 
-- **Teams:** https://nienkebuursink.github.io/gamma-quiz/
-- **Quizmaster:** https://nienkebuursink.github.io/gamma-quiz/?rol=host
-- **Groot scherm:** https://nienkebuursink.github.io/gamma-quiz/?rol=scherm
+- **Teams:** gammahoorn.nl
+- **Quizmaster:** gammahoorn.nl/?rol=host
+- **Groot scherm:** gammahoorn.nl/?rol=scherm
 
 Deelnemers gebruiken de basis-URL of scannen de QR-code op het grote scherm. De quizmaster en het grote scherm loggen in met het quizmasteraccount.
 
